@@ -1,0 +1,4 @@
+interface:
+  display_name: "Prototype Builder"
+  short_description: "문서 기반 프론트 프로토타입 제작 워크플로"
+  default_prompt: "Use $prototype-builder to turn planning, IA, and screen design docs into a runnable frontend prototype with representative screens and placeholder flows."

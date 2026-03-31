@@ -1,0 +1,4 @@
+interface:
+  display_name: "Feature Review"
+  short_description: "Playwright와 문서 대조 기반 기능 검토"
+  default_prompt: "Use $feature-review to inspect the app in the browser and compare it against planning, IA, and screen design docs."

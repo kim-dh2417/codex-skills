@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ask Before Push"
+  short_description: "Ask the user before git commit or push"
+  default_prompt: "Use this skill when code or docs changes are complete and you need to decide whether to commit and push. Ask before git actions unless the user explicitly says things like 커밋해줘, 푸시해줘, or 커밋 푸시 해줘."

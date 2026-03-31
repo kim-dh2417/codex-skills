@@ -1,0 +1,4 @@
+interface:
+  display_name: "Enterprise UI Design"
+  short_description: "사내 업무 시스템용 일관된 UI 설계 표준"
+  default_prompt: "Use $enterprise-ui-design when designing or implementing internal business system screens with consistent enterprise UI standards."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Backend Builder"
+  short_description: "요구사항과 API 명세 기반 백엔드 구현 워크플로"
+  default_prompt: "Use $backend-builder when you need backend implementation for APIs, data models, auth, and service logic from approved specs."

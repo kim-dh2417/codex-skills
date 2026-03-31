@@ -1,0 +1,4 @@
+interface:
+  display_name: "Frontend Spec Builder"
+  short_description: "문서와 프로토타입 참고 기반 실제 프론트 구현 워크플로"
+  default_prompt: "Use $frontend-spec-builder when you need real frontend implementation from planning, design, or approved prototype screens."

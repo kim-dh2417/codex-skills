@@ -1,0 +1,4 @@
+interface:
+  display_name: "Spec First Development"
+  short_description: "문서와 프로토타입 기반 프론트 개발 워크플로"
+  default_prompt: "Use $spec-first-development when frontend behavior or screens need to be implemented or changed from planning, design, or prototype references. Update planning docs first when needed, then design docs, then frontend code, then verify."
