@@ -1,0 +1,40 @@
+---
+description: FSD 레이어·Public API·import 규칙. 구조 변경·새 slice·리팩터 시 필수 참조.
+globs: "src/**/*", "src/app/**/*"
+---
+# FSD 아키텍처 (이 레포 기준)
+
+## 레이어와 허용 의존성 (한 방향만)
+
+`src/app` → `widgets` | `features` | `entities` | `shared`  
+`widgets` → `features` | `entities` | `shared`  
+`features` → `entities` | `shared`  
+`entities` → `shared`  
+`shared` → 동일 레이어 내부·외부 라이브러리만 (상위 레이어 금지)
+
+- **금지**: `entities`가 `features`/`widgets`를 import, `shared`가 도메인 slice import.
+- **`src/app/api/*`**: Route Handler·서버 전용. 클라이언트 컴포넌트·훅 경로에서 직접 import하지 않는다.
+
+## 라우팅 (`src/app`)
+
+- Next.js App Router 진입점은 **`src/app/**/page.tsx`** (및 `layout.tsx` 등)이다.
+- 페이지 파일은 **얇게** 유지하고, 화면 조합은 `@/features/*`, `@/widgets/*`의 **Public API**에서 import한다.
+
+## Public API / deep import
+
+- **slice 바깥**에서는 해당 디렉터리의 **`index.ts`만** import한다.
+  - 예: `@/features/equipment`, `@/entities/auth`, `@/widgets/sidebar`, `@/shared/api/users`
+- **금지 (바깥에서)**: `@/features/equipment/ui/EquipmentListView`, `@/shared/api/users/usersApi`, `@/shared/api/equipments/types` 처럼 slice 내부 파일 직접 참조.
+- slice **내부**에서는 상대 경로로 `ui`/`model`/`lib`를 연결해도 된다.
+- `shared/api`의 하위 모듈(`*Api.ts`, `types.ts`)은 **동일 slice 내부**에서만 직접 참조하고, 노출이 필요하면 해당 폴더의 `index.ts`에서 re-export한다.
+
+## `shared/api` 배럴
+
+- 클라이언트·서버 코드 모두 **`@/shared/api/<이름>`** 만 사용한다 (예: `@/shared/api/navigation`).
+- 공통 HTTP 헬퍼는 `@/shared/api/apiFetch` 한 경로만 예외적으로 허용한다 (slice 루트에 `index`가 없는 유틸).
+
+## 점검 시 질문
+
+1. 새 import가 위 의존 방향을 어기지 않는가?
+2. slice 밖에서 `index.ts` 없이 내부 파일을 가리키지 않는가?
+3. 클라이언트 번들이 `app/api` 서버 모듈을 끌고 오지 않는가?

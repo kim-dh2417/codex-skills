@@ -1,0 +1,21 @@
+---
+description: 테스트 코드 작성 표준 및 자동 실행 규칙
+globs: "**/*.test.{ts,tsx}"
+---
+# 테스트 코드 작성 표준
+
+## 1. 프레임워크 및 도구
+- **Core**: Vitest
+- **UI**: React Testing Library (@testing-library/react)
+- **Matchers**: @testing-library/jest-dom
+- **Mocking**: 서버 요청은 MSW(Mock Service Worker) 또는 `vi.mock`을 활용한다.
+
+## 2. 테스트 작성 원칙
+- **AAA 패턴**: Arrange(준비), Act(실행), Assert(단언) 구조를 유지한다.
+- **User-Centric**: `id`나 `class` 보다는 `role`, `label`, `text` 등 사용자가 보는 방식을 기반으로 요소를 찾는다. (예: `screen.getByRole('button')`)
+- **Server Components**: 서버 컴포넌트 유닛 테스트는 비즈니스 로직(함수) 분리 후 해당 로직을 검증하는 것에 집중한다.
+
+## 3. 자동화 워크플로우 (Agent 전용)
+- 코드를 수정하면 관련 테스트를 터미널에서 `npx vitest run [파일명]`으로 즉시 실행한다.
+- 테스트 실패 시, 실패 로그의 'Expected'와 'Received'를 비교하여 원인을 분석하고 코드를 수정한다.
+- 모든 테스트가 통과하기 전까지는 "작업 완료"라고 보고하지 않는다.

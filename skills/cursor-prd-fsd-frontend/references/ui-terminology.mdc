@@ -1,0 +1,26 @@
+---
+description: 화면 문구·메뉴·역할 용어는 docs/product-glossary.md 및 roles/menus 마스터와 일치.
+globs: "src/**/*.tsx", "app/**/*.tsx"
+alwaysApply: false
+---
+
+# UI 용어·문구 일관성
+
+## 단일 출처
+
+- **용어 정의**: [docs/product-glossary.md](docs/product-glossary.md)를 먼저 확인한다. 라벨·버튼·토스트·에러 메시지·빈 상태 문구를 새로 쓰거나 바꿀 때 이 문서의 표기를 따른다.
+- **역할 표시**: [`src/shared/auth/roles.ts`](src/shared/auth/roles.ts)의 `ROLES` (`labelKo`, `fullNameEn`, `RoleId`). 화면에 역할명을 하드코딩하지 말고 마스터를 쓰거나, 변경 시 **용어집 → `ROLES` 순**으로 맞춘다.
+- **메뉴 라벨**: [`src/shared/auth/menus.ts`](src/shared/auth/menus.ts)의 `labelKo` / `getMenuLabel`. 사이드바·breadcrumb·링크 텍스트는 여기와 용어집의 메뉴 표와 일치해야 한다.
+
+## 금지
+
+- 용어집에 없는 **동의어 발명** (같은 기능에 "저장" / "등록" 혼용 등).
+- **RoleId 구식 표기** (`driver` 등). 코드·문서 모두 `ap`, `cp`, … (`RoleId`)를 사용한다.
+
+## 기능별 세부
+
+- 도메인 수용 기준·화면 상세는 해당 `docs/prd/*.md`를 본다. PRD와 용어집이 어긋나면 **용어집을 갱신**해 일치시킨 뒤 PRD·코드를 맞춘다 (용어집 우선).
+
+## 새 기능
+
+- `.cursorrules`에 따라 PRD에 "화면 정식 명칭"을 명시하고, 공통으로 쓰일 명칭은 **용어집에 한 줄이라도 추가**한 뒤 구현한다.

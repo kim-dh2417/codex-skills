@@ -1,0 +1,21 @@
+---
+description: 기능·UI 개발 3단계 워크플로우 (PRD -> Test -> Dev). 사이드바·레이아웃·공통 컴포넌트 등 모든 개발 요청에 적용.
+globs: "src/**/*", "docs/**/*"
+---
+# 기능 개발 표준 프로토콜
+
+**기능 개발**에는 비즈니스 기능뿐 아니라 **UI/컴포넌트 개발**(사이드바, 레이아웃, 공통 컴포넌트 도입 등)이 포함됩니다. 모든 해당 요청 시 아래 단계를 엄격히 준수하십시오.
+
+## 1단계: PRD 생성 (`docs/prd/[feature-name].md`) — 필수 선행
+- **반드시** `docs/prd/` 아래에 `[feature-name].md`(예: `sidebar.md`, `shadcn-sidebar.md`)를 생성한 뒤 구현을 시작한다.
+- 목적, 사용자 시나리오, 기능적/비기능적 요구사항을 정의한다.
+- 완료 후 사용자에게 승인을 요청하고, 승인된 뒤에만 2·3단계로 진행하십시오.
+
+## 2단계: 테스트 코드 작성 (`**/*.test.tsx`)
+- Vercel Best Practices에 따라 서버/클라이언트 로직에 대한 Vitest 테스트 작성.
+- 터미널에서 `pnpm test`를 실행하여 실패(Red)하는 것을 확인하십시오.
+
+## 3단계: 기능 구현 및 검증
+- 테스트를 통과하기 위한 최소한의 코드를 작성합니다.
+- 모든 테스트가 성공(Green)할 때까지 반복하며, 최종적으로 리팩토링을 수행합니다.
+- 머지 전 **FSD·import 일관성**: `.cursor/rules/fsd-architecture.mdc` (레이어 방향, slice `index.ts`만, `shared/api` 배럴) 및 `.cursor/rules/ui-shadcn.mdc` 를 충족하는지 확인한다.
